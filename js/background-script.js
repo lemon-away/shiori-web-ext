@@ -1,3 +1,4 @@
+importScripts("browser-polyfill.js");
 async function getCurrentTab() {
   const tabs = await browser.tabs.query({
     currentWindow: true,
@@ -255,25 +256,26 @@ browser.bookmarks.onRemoved.addListener(() => updateIcon());
 browser.windows.onFocusChanged.addListener(() => updateIcon());
 
 const bookmarkedIcon = {
-  16: "icons/action-bookmarked-16.png",
-  32: "icons/action-bookmarked-32.png",
-  64: "icons/action-bookmarked-64.png",
+  16: "/icons/action-bookmarked-16.png",
+  32: "/icons/action-bookmarked-32.png",
+  64: "/icons/action-bookmarked-64.png",
 }
 
 const lightModeIcon = {
-  16: "icons/action-default-16.png",
-  32: "icons/action-default-32.png",
-  64: "icons/action-default-64.png",
+  16: "/icons/action-default-16.png",
+  32: "/icons/action-default-32.png",
+  64: "/icons/action-default-64.png",
 }
 
 const darkModeIcon = {
-  16: "icons/action-default-dark-16.png",
-  32: "icons/action-default-dark-32.png",
-  64: "icons/action-default-dark-64.png",
+  16: "/icons/action-default-dark-16.png",
+  32: "/icons/action-default-dark-32.png",
+  64: "/icons/action-default-dark-64.png",
 }
 
 async function updateIcon() {
-  const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  // const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDarkMode = false; // no matchMedia in service workers
   const defaultIcon = isDarkMode ? darkModeIcon : lightModeIcon;
   try {
 
