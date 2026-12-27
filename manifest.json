@@ -25,12 +25,6 @@
   "background": {
     "service_worker": "js/background-script.js"
   },
-  "background": {
-    "scripts": [
-      "js/browser-polyfill.js",
-      "js/background-script.js"
-    ]
-  },
   "content_scripts": [
     {
       "matches": [
